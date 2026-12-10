@@ -1,0 +1,204 @@
+---
+// Fondo interactivo: red de partículas en Canvas que reacciona al mouse y al scroll
+---
+<canvas
+  id="bg-canvas"
+  aria-hidden="true"
+  class="pointer-events-none fixed inset-0 -z-10 h-full w-full"
+></canvas>
+
+<script>
+  type RGB = [number, number, number];
+
+  interface Particle {
+    x: number;
+    y: number;
+    vx: number;
+    vy: number;
+    depth: number;
+  }
+
+  const hexToRgb = (value: string, fallback: string): RGB => {
+    const hex = (value.trim() || fallback).replace('#', '');
+    return [
+      parseInt(hex.slice(0, 2), 16),
+      parseInt(hex.slice(2, 4), 16),
+      parseInt(hex.slice(4, 6), 16),
+    ];
+  };
+
+  function init(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) {
+    // Colores tomados de global.css
+    const css = getComputedStyle(document.documentElement);
+    const violet = hexToRgb(css.getPropertyValue('--color-brand-1'), '#7c3aed');
+    const blue = hexToRgb(css.getPropertyValue('--color-brand-2'), '#3b82f6');
+    const cyan = hexToRgb(css.getPropertyValue('--color-brand-3'), '#22d3ee');
+    const rgba = (c: RGB, a: number) => `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${a})`;
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Ajustes (juega con estos valores)
+    const LINK_DISTANCE = 130; // distancia máxima para unir dos partículas
+    const MOUSE_RADIUS = 180; // radio de influencia del cursor
+    const SPEED = reduced ? 0 : 0.25; // velocidad base
+    const PARALLAX = 0.25; // cuánto se mueve el fondo con el scroll
+    const MAX_PARTICLES = 110;
+
+    let w = 0;
+    let h = 0;
+    let particles: Particle[] = [];
+    let xs = new Float32Array(0);
+    let ys = new Float32Array(0);
+    let raf = 0;
+
+    const mouse = { x: 0, y: 0, active: false };
+    const glow = { x: 0, y: 0, alpha: 0 };
+
+    const populate = () => {
+      const count = Math.min(MAX_PARTICLES, Math.floor((w * h) / 14000));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * SPEED,
+        vy: (Math.random() - 0.5) * SPEED,
+        depth: 0.3 + Math.random() * 0.7,
+      }));
+      xs = new Float32Array(count);
+      ys = new Float32Array(count);
+    };
+
+    const draw = () => {
+      ctx.clearRect(0, 0, w, h);
+      const scroll = window.scrollY * PARALLAX;
+
+      // Resplandor que sigue al cursor con suavidad
+      if (mouse.active) {
+        glow.x += (mouse.x - glow.x) * 0.08;
+        glow.y += (mouse.y - glow.y) * 0.08;
+      }
+      glow.alpha += ((mouse.active ? 1 : 0) - glow.alpha) * 0.06;
+      if (glow.alpha > 0.01) {
+        const g = ctx.createRadialGradient(glow.x, glow.y, 0, glow.x, glow.y, 320);
+        g.addColorStop(0, rgba(violet, 0.2 * glow.alpha));
+        g.addColorStop(1, rgba(violet, 0));
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+      }
+
+      // Actualizar posiciones (movimiento, parallax y repulsión del mouse)
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0) p.x += w;
+        else if (p.x > w) p.x -= w;
+        if (p.y < 0) p.y += h;
+        else if (p.y > h) p.y -= h;
+
+        let y = (p.y - scroll * p.depth) % h;
+        if (y < 0) y += h;
+
+        if (mouse.active) {
+          const dx = p.x - mouse.x;
+          const dy = y - mouse.y;
+          const d = Math.hypot(dx, dy);
+          if (d < MOUSE_RADIUS && d > 0.1) {
+            const force = (1 - d / MOUSE_RADIUS) * 1.2;
+            p.x += (dx / d) * force;
+            p.y += (dy / d) * force;
+          }
+        }
+
+        xs[i] = p.x;
+        ys[i] = y;
+      }
+
+      // Líneas entre partículas cercanas
+      ctx.lineWidth = 1;
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = xs[i] - xs[j];
+          const dy = ys[i] - ys[j];
+          const d2 = dx * dx + dy * dy;
+          if (d2 < LINK_DISTANCE * LINK_DISTANCE) {
+            const a = (1 - Math.sqrt(d2) / LINK_DISTANCE) * 0.28;
+            ctx.strokeStyle = rgba(blue, a);
+            ctx.beginPath();
+            ctx.moveTo(xs[i], ys[i]);
+            ctx.lineTo(xs[j], ys[j]);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Líneas hacia el cursor y puntos
+      for (let i = 0; i < particles.length; i++) {
+        if (mouse.active) {
+          const d = Math.hypot(xs[i] - mouse.x, ys[i] - mouse.y);
+          if (d < MOUSE_RADIUS) {
+            ctx.strokeStyle = rgba(cyan, (1 - d / MOUSE_RADIUS) * 0.7);
+            ctx.beginPath();
+            ctx.moveTo(xs[i], ys[i]);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.stroke();
+          }
+        }
+        ctx.fillStyle = rgba(cyan, 0.35 + particles[i].depth * 0.45);
+        ctx.beginPath();
+        ctx.arc(xs[i], ys[i], 0.6 + particles[i].depth * 1.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    };
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const widthChanged = window.innerWidth !== w;
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (widthChanged || particles.length === 0) populate();
+      if (reduced) draw(); // con movimiento reducido solo se dibuja un frame estático
+    };
+
+    const loop = () => {
+      draw();
+      raf = requestAnimationFrame(loop);
+    };
+    const start = () => {
+      if (!raf) raf = requestAnimationFrame(loop);
+    };
+    const stop = () => {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    };
+
+    window.addEventListener('resize', resize);
+    resize();
+
+    if (!reduced) {
+      window.addEventListener(
+        'pointermove',
+        (e) => {
+          if (e.pointerType === 'touch') return;
+          mouse.x = e.clientX;
+          mouse.y = e.clientY;
+          if (!mouse.active) {
+            glow.x = mouse.x;
+            glow.y = mouse.y;
+            mouse.active = true;
+          }
+        },
+        { passive: true },
+      );
+      document.addEventListener('mouseleave', () => (mouse.active = false));
+      document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+      start();
+    }
+  }
+
+  const el = document.getElementById('bg-canvas');
+  const ctx = el instanceof HTMLCanvasElement ? el.getContext('2d') : null;
+  if (el instanceof HTMLCanvasElement && ctx) init(el, ctx);
+</script>

@@ -1,0 +1,134 @@
+---
+import "../styles/global.css";
+import "@fontsource-variable/space-grotesk";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/jetbrains-mono";
+import InteractiveBackground from "../components/InteractiveBackground.astro";
+import Navbar from "../components/Navbar.astro";
+import {
+  languages,
+  useTranslations,
+  switchLangPath,
+  type Lang,
+} from "../i18n/utils";
+import { contact } from "../data/contact";
+import Footer from "../components/Footer.astro";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const { pathname } = Astro.url;
+const site = Astro.site;
+const canonical = new URL(pathname, site);
+const ogImage = new URL("/og.png", site);
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Johnny", // agrega tu apellido
+  jobTitle: "Systems Engineer",
+  url: new URL(`/${lang}/`, site).toString(),
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Cartago",
+    addressCountry: "CR",
+  },
+  sameAs: [contact.linkedin, contact.github],
+};
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      document.documentElement.classList.add("js");
+    </script>
+
+    <title>{t.meta.title}</title>
+    <meta name="description" content={t.meta.description} />
+    <meta name="theme-color" content="#0b0b12" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonical} />
+    {Object.keys(languages).map((l) => (
+      <link
+        rel="alternate"
+        hreflang={l}
+        href={new URL(switchLangPath(pathname, l as Lang), site)}
+      />
+    ))}
+
+    <meta property="og:title" content={t.meta.title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={lang === "es" ? "es_CR" : "en_US"} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-surface focus:px-4 focus:py-2"
+    >
+      {t.nav.skip}
+    </a>
+    <div
+      id="scroll-progress"
+      aria-hidden="true"
+      class="bg-gradient-brand fixed inset-x-0 top-0 z-[60] h-0.5 origin-left"
+      style="transform: scaleX(0)"
+    ></div>
+    <InteractiveBackground />
+    <Navbar lang={lang} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>
+
+<script>
+  // Aparición al hacer scroll
+  const items = document.querySelectorAll(".reveal");
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.15, rootMargin: "0px 0px -8% 0px" },
+  );
+  items.forEach((el) => io.observe(el));
+
+  // Barra de progreso
+  const bar = document.getElementById("scroll-progress");
+  if (bar) {
+    let ticking = false;
+    const update = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = max > 0 ? window.scrollY / max : 0;
+      bar.style.transform = `scaleX(${progress})`;
+      ticking = false;
+    };
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true },
+    );
+    update();
+  }
+</script>

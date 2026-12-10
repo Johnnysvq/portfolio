@@ -1,0 +1,98 @@
+---
+import { useTranslations, switchLangPath, type Lang } from "../i18n/utils";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const other: Lang = lang === "en" ? "es" : "en";
+const links = [
+  { href: "#about", label: t.nav.about },
+  { href: "#projects", label: t.nav.projects },
+  { href: "#skills", label: t.nav.skills },
+  { href: "#contact", label: t.nav.contact },
+];
+---
+
+<header class="fixed inset-x-0 top-4 z-50 flex justify-center px-4">
+  <nav
+    aria-label="Main"
+    class="flex items-center gap-1 rounded-full border border-white/10 bg-surface/70 px-3 py-2 backdrop-blur-md sm:gap-2 sm:px-4"
+  >
+    <a
+      href={`/${lang}/`}
+      class="mr-2 font-display text-sm font-semibold sm:mr-4"
+    >
+      <span class="text-gradient">J</span>ohnny
+    </a>
+
+    <ul class="hidden items-center gap-1 sm:flex">
+      <details class="relative sm:hidden">
+        <summary class="cursor-pointer list-none rounded-full px-3 py-1.5 text-sm text-muted transition-colors hover:text-text [&::-webkit-details-marker]:hidden">
+          {t.nav.menu}
+        </summary>
+        <ul class="absolute right-0 top-full mt-3 w-48 rounded-2xl border border-white/10 bg-surface/95 p-2 backdrop-blur-md">
+          {links.map((l) => (
+            <li>
+              <a
+                href={l.href}
+                data-nav
+                class="block rounded-xl px-3 py-2 text-sm text-muted transition-colors hover:bg-white/5 hover:text-text aria-[current=true]:text-text"
+              >
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
+      {links.map((l) => (
+        <li>
+          <a
+            href={l.href}
+            data-nav
+            class="rounded-full px-3 py-1.5 text-sm text-muted transition-colors hover:text-text aria-[current=true]:bg-white/5 aria-[current=true]:text-text"
+          >
+            {l.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <a
+      href={switchLangPath(Astro.url.pathname, other)}
+      hreflang={other}
+      class="ml-2 rounded-full border border-white/10 px-3 py-1.5 font-mono text-xs uppercase text-muted transition-colors hover:border-brand-3 hover:text-text"
+      aria-label={other === "es" ? "Cambiar a español" : "Switch to English"}
+    >
+      {other}
+    </a>
+  </nav>
+</header>
+<script>
+  const links = document.querySelectorAll<HTMLAnchorElement>("[data-nav]");
+  const sections = Array.from(links)
+    .map((a) => document.querySelector(a.getAttribute("href") ?? ""))
+    .filter((el): el is Element => el !== null);
+
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        links.forEach((a) =>
+          a.setAttribute(
+            "aria-current",
+            String(a.getAttribute("href") === `#${entry.target.id}`),
+          ),
+        );
+      });
+    },
+    { rootMargin: "-45% 0px -50% 0px" },
+  );
+  sections.forEach((s) => io.observe(s));
+  document.querySelectorAll<HTMLDetailsElement>("nav details").forEach((d) => {
+    d.querySelectorAll("a").forEach((a) =>
+      a.addEventListener("click", () => d.removeAttribute("open")),
+    );
+  });
+</script>

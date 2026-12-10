@@ -1,0 +1,61 @@
+---
+import { useTranslations, type Lang } from "../i18n/utils";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang).about;
+---
+
+<section id="about" class="scroll-mt-24 px-6 py-28">
+  <div class="mx-auto max-w-5xl">
+    <p class="reveal mb-3 font-mono text-sm text-brand-3">{t.eyebrow}</p>
+    <h2
+      class="reveal font-display text-3xl font-bold tracking-tight sm:text-5xl"
+      style="--delay: 80ms"
+    >
+      {t.title}
+    </h2>
+
+    <div class="mt-12 grid gap-12 md:grid-cols-5">
+      <div class="space-y-5 text-lg leading-relaxed text-muted md:col-span-3">
+        <p class="reveal" style="--delay: 140ms">
+          {t.p1}
+        </p>
+        <p class="reveal" style="--delay: 220ms">
+          {t.p2}
+        </p>
+      </div>
+
+      <div class="grid gap-4 md:col-span-2">
+        {t.stats.map((s, i) => (
+          <div
+            class="reveal rounded-2xl border border-white/10 bg-surface/60 p-5 backdrop-blur-sm"
+            style={`--delay: ${180 + i * 90}ms`}
+          >
+            <p class="text-gradient font-display text-4xl font-bold">
+              {s.value}
+            </p>
+            <p class="mt-1 text-sm text-muted">{s.label}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <h3 class="reveal mt-16 font-mono text-sm uppercase tracking-widest text-muted">
+      {t.certsTitle}
+    </h3>
+    <ul class="mt-5 flex flex-wrap gap-3">
+      {t.certs.map((c, i) => (
+        <li
+          class="reveal rounded-full border border-white/10 bg-surface/60 px-4 py-2 text-sm backdrop-blur-sm transition-colors hover:border-brand-3"
+          style={`--delay: ${i * 90}ms`}
+        >
+          <span class="font-medium">{c.name}</span>
+          <span class="ml-2 font-mono text-xs text-muted">{c.issuer}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

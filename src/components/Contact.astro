@@ -1,0 +1,113 @@
+---
+import { useTranslations, type Lang } from "../i18n/utils";
+import { contact } from "../data/contact";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const tr = useTranslations(lang);
+const t = tr.contact;
+---
+
+<section id="contact" class="scroll-mt-24 px-6 pb-24 pt-28">
+  <div class="mx-auto max-w-5xl">
+    <p class="reveal mb-3 font-mono text-sm text-brand-3">{t.eyebrow}</p>
+
+    <div
+      class="reveal relative overflow-hidden rounded-3xl border border-white/10 bg-surface/60 p-8 backdrop-blur-sm sm:p-12"
+      style="--delay: 80ms"
+    >
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand-1/25 blur-[100px]"
+      ></div>
+
+      <div class="relative">
+        <p class="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 px-3 py-1 text-xs text-muted">
+          <span class="relative flex h-2 w-2">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-3 opacity-60"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-brand-3"></span>
+          </span>
+          {t.availability}
+        </p>
+
+        <h2 class="font-display text-3xl font-bold tracking-tight sm:text-5xl">
+          {t.title}
+        </h2>
+        <p class="mt-5 max-w-2xl text-lg text-muted">{t.text}</p>
+
+        <div class="mt-10 flex flex-wrap items-center gap-4">
+          <a
+            href={`mailto:${contact.email}`}
+            class="text-gradient font-display text-xl font-semibold break-all sm:text-3xl"
+          >
+            {contact.email}
+          </a>
+          <button
+            type="button"
+            data-copy-email
+            data-email={contact.email}
+            data-copied={t.copied}
+            class="rounded-full border border-white/15 px-4 py-2 text-sm transition-colors hover:border-brand-3 hover:bg-white/5"
+          >
+            <span data-copy-label aria-live="polite">
+              {t.copy}
+            </span>
+          </button>
+        </div>
+
+        <ul class="mt-8 flex flex-wrap gap-3 text-sm">
+          <li>
+            <a
+              href={contact.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-block rounded-full border border-white/10 px-4 py-2 transition-colors hover:border-brand-3 hover:text-brand-3"
+            >
+              LinkedIn ↗
+            </a>
+          </li>
+          <li>
+            <a
+              href={contact.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-block rounded-full border border-white/10 px-4 py-2 transition-colors hover:border-brand-3 hover:text-brand-3"
+            >
+              GitHub ↗
+            </a>
+          </li>
+          <li>
+            <a
+              href={tr.hero.cvHref}
+              download
+              class="inline-block rounded-full border border-white/10 px-4 py-2 transition-colors hover:border-brand-3 hover:text-brand-3"
+            >
+              {t.cv} ↓
+            </a>
+          </li>
+        </ul>
+
+        <p class="mt-10 font-mono text-xs text-muted">{t.based}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>("[data-copy-email]");
+  const label = btn?.querySelector<HTMLElement>("[data-copy-label]");
+
+  if (btn && label) {
+    const original = label.textContent ?? "";
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.email ?? "");
+        label.textContent = btn.dataset.copied ?? "Copied!";
+        setTimeout(() => (label.textContent = original), 2000);
+      } catch {
+      }
+    });
+  }
+</script>

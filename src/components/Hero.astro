@@ -1,0 +1,44 @@
+---
+import { useTranslations, type Lang } from "../i18n/utils";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang).hero;
+---
+
+<section class="relative isolate flex min-h-svh items-center overflow-hidden px-6">
+  <!-- Resplandor estático temporal: se reemplaza por el fondo interactivo -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    <div class="absolute left-1/4 top-1/4 h-96 w-96 rounded-full bg-brand-1/30 blur-[120px]"></div>
+    <div class="absolute bottom-1/4 right-1/4 h-96 w-96 rounded-full bg-brand-3/20 blur-[120px]"></div>
+  </div>
+
+  <div class="mx-auto w-full max-w-5xl">
+    <p class="mb-4 font-mono text-sm text-brand-3">{t.eyebrow}</p>
+
+    <h1 class="font-display text-4xl font-bold leading-[1.1] tracking-tight sm:text-6xl lg:text-7xl">
+      {t.titleStart}
+      <span class="text-gradient">{t.titleHighlight}</span>
+    </h1>
+
+    <p class="mt-6 max-w-2xl text-lg text-muted sm:text-xl">{t.subtitle}</p>
+
+    <div class="mt-10 flex flex-wrap gap-4">
+      <a
+        href="#projects"
+        class="bg-gradient-brand rounded-full px-6 py-3 font-medium text-white transition-transform hover:scale-105"
+      >
+        {t.ctaProjects}
+      </a>
+      <a
+        href={t.cvHref}
+        download
+        class="rounded-full border border-white/15 px-6 py-3 font-medium transition-colors hover:border-brand-3 hover:bg-white/5"
+      >
+        {t.ctaCv}
+      </a>
+    </div>
+  </div>
+</section>

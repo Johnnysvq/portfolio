@@ -1,0 +1,128 @@
+---
+import { useTranslations, type Lang } from "../i18n/utils";
+import { projectsMeta } from "../data/projects";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang).projects;
+
+const items = t.items.map((item) => ({
+  ...item,
+  meta: projectsMeta.find((m) => m.slug === item.slug)!,
+}));
+---
+
+<section id="projects" class="scroll-mt-24 px-6 py-28">
+  <div class="mx-auto max-w-5xl">
+    <p class="reveal mb-3 font-mono text-sm text-brand-3">{t.eyebrow}</p>
+    <h2
+      class="reveal font-display text-3xl font-bold tracking-tight sm:text-5xl"
+      style="--delay: 80ms"
+    >
+      {t.title}
+    </h2>
+
+    <div class="mt-12 space-y-6">
+      {items.map((p) => {
+        const status = p.meta.status;
+        return (
+          <article
+            data-spotlight
+            class="reveal group relative overflow-hidden rounded-3xl border border-white/10 bg-surface/60 p-6 backdrop-blur-sm transition-colors hover:border-white/20 sm:p-8"
+          >
+            <div class="spotlight pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
+
+            <div class="relative grid gap-8 md:grid-cols-5">
+              <header class="md:col-span-2">
+                <h3 class="font-display text-2xl font-bold">{p.title}</h3>
+                <p class="mt-1 font-mono text-xs text-muted">{p.role}</p>
+
+                <ul class="mt-5 flex flex-wrap gap-2">
+                  {p.meta.stack.map((s) => (
+                    <li class="rounded-md border border-white/10 px-2.5 py-1 font-mono text-xs text-muted">
+                      {s}
+                    </li>
+                  ))}
+                </ul>
+
+                <div class="mt-6 flex flex-wrap items-center gap-3 text-sm">
+                  {status === "public" ? (
+                    <>
+                      {p.meta.repo && (
+                        <a
+                          href={p.meta.repo}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="text-brand-3 hover:underline"
+                        >
+                          {t.labels.repo} ↗
+                        </a>
+                      )}
+                      {p.meta.demo && (
+                        <a
+                          href={p.meta.demo}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="text-brand-3 hover:underline"
+                        >
+                          {t.labels.demo} ↗
+                        </a>
+                      )}
+                    </>
+                  ) : (
+                    <span class="rounded-full border border-white/10 px-3 py-1 text-xs text-muted">
+                      {t.status[status]}
+                    </span>
+                  )}
+                </div>
+              </header>
+
+              <dl class="space-y-5 md:col-span-3">
+                <div>
+                  <dt class="font-mono text-xs uppercase tracking-widest text-brand-1">
+                    {t.labels.problem}
+                  </dt>
+                  <dd class="mt-1 text-muted">{p.problem}</dd>
+                </div>
+                <div>
+                  <dt class="font-mono text-xs uppercase tracking-widest text-brand-2">
+                    {t.labels.solution}
+                  </dt>
+                  <dd class="mt-1 text-muted">{p.solution}</dd>
+                </div>
+                <div>
+                  <dt class="font-mono text-xs uppercase tracking-widest text-brand-3">
+                    {t.labels.result}
+                  </dt>
+                  <dd class="mt-1 text-muted">{p.result}</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<style>
+  .spotlight {
+    background: radial-gradient(
+      420px circle at var(--x, 50%) var(--y, 50%),
+      rgb(124 58 237 / 0.16),
+      transparent 65%
+    );
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-spotlight]").forEach((card) => {
+    card.addEventListener("pointermove", (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--x", `${e.clientX - r.left}px`);
+      card.style.setProperty("--y", `${e.clientY - r.top}px`);
+    });
+  });
+</script>
