@@ -16,19 +16,19 @@ const es: typeof en = {
   },
   hero: {
     eyebrow: "Hola, soy Johnny",
-    titleStart: "Ingeniero en Sistemas que construye ",
-    titleHighlight: "aplicaciones full stack y pipelines de datos.",
+    titleStart: "Construyo ",
+    titleHighlight: "aplicaciones web y pipelines de datos",
     subtitle:
-      "Diseño sistemas confiables en .NET y Spring Boot, y convierto datos en información útil, desde aplicaciones empresariales en producción hasta pipelines analíticos en la nube.",
+      "He llevado a producción un sistema de gestión empresarial con .NET, y hoy sigo creciendo en desarrollo full stack e ingeniería de datos.",
     ctaProjects: "Ver proyectos",
     ctaCv: "Descargar CV",
     cvHref: "/cv/Johnny-CV-es.pdf",
   },
   about: {
     eyebrow: "01 · Sobre mí",
-    title: "Construyo sistemas que mueven y le dan forma a los datos",
-    p1: "Soy Ingeniero en Sistemas de Cartago, Costa Rica, y me gradué en octubre de 2026 de la Universidad Fidélitas. Mi base es el desarrollo backend con C# y .NET: durante el último año construí un sistema de gestión empresarial full-stack para Remodelaciones Segura, trabajando junto a otros tres desarrolladores en un equipo Scrum.",
-    p2: "Hoy estoy ampliando mi perfil hacia la ingeniería de datos (Python, Snowflake, dbt, Airflow y PySpark) porque disfruto diseñar los sistemas que hay detrás de los datos, desde pipelines ETL hasta analítica en la nube.",
+    title: "Desarrollador apasionado por los datos",
+    p1: "Soy Ingeniero en Sistemas, de Cartago, Costa Rica. En Remodelaciones Segura desarrollé, junto a otros tres programadores, un sistema de gestión que reemplazó procesos en papel. Estuve a cargo de los módulos de proyectos, empleados y acceso de usuarios, además de la integración con Firebase y el despliegue en Azure.",
+    p2: "Hoy estoy ampliando mi perfil hacia la ingeniería de datos con Python, PySpark, Snowflake, dbt y Airflow.",
     stats: [
       { value: "~1", label: "año de experiencia profesional" },
       { value: "5", label: "certificaciones" },
@@ -73,13 +73,13 @@ const es: typeof en = {
       {
         slug: "management-system",
         title: "Sistema de gestión empresarial",
-        role: "Remodelaciones Segura · Full-stack · Equipo de 4",
+        role: "Remodelaciones Segura · Full-stack · Equipo de 4 desarrolladores",
         problem:
-          "Una empresa de remodelaciones llevaba toda su operación en papel.",
+          "Una empresa de remodelaciones llevaba sus registros en papel y compartía las fotos de sus proyectos por WhatsApp.",
         solution:
-          "Un sistema web full-stack con 8 módulos (clientes, cotizaciones, contabilidad, inventario, proyectos, empleados y más) sobre una base de datos de 21 tablas. Yo construí los módulos de proyectos y empleados, el login y registro de usuarios, la recuperación de contraseña, la integración con Firebase/Google Cloud Storage para las fotos de proyectos y el despliegue en Azure App Service.",
+          "Sistema web full-stack de 8 módulos (clientes, cotizaciones, contabilidad, inventario, proyectos, empleados, administración y dashboard) sobre una base de datos de 21 tablas, construido en un equipo Scrum de 4 desarrolladores. Yo estuve a cargo de los módulos de proyectos (con 4 ciclos de vida) y empleados, del login, el registro y la recuperación de contraseña, de la integración con Firebase/Google Cloud Storage para las fotos de los proyectos y del despliegue en Azure App Service.",
         result:
-          "El equipo de 4 personas de la empresa dejó el papel y pasó a trabajar con control de acceso por rol y reportes descargables.",
+          "La empresa dejó el papel: 4 personas pasaron a dar seguimiento a sus proyectos en un solo sistema, con acceso por rol y las fotos de evidencia guardadas en la nube en lugar de WhatsApp. En el camino corregí una falla de permisos en la que usuarios sin rol de administrador veían el historial de cambios de un módulo.",
       },
       {
         slug: "crime-dashboard",
@@ -118,8 +118,8 @@ const es: typeof en = {
   },
   contact: {
     eyebrow: "04 · Contacto",
-    title: "Construyamos algo juntos",
-    text: "Estoy abierto a oportunidades junior en backend, full-stack y datos. Si tienes una vacante, o simplemente quieres hablar de un proyecto, mi bandeja está abierta.",
+    title: "¿Trabajamos juntos?",
+    text: "Estoy listo para sumarme a un equipo donde pueda aportar en backend, full stack o datos, y seguir aprendiendo. ¿Conversamos?",
     availability: "Disponible para nuevas oportunidades",
     based: "Desde Cartago, Costa Rica",
     copy: "Copiar correo",

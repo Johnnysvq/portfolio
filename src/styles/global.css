@@ -76,3 +76,42 @@ body {
     transform: none;
   }
 }
+
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.btn-spin {
+  --btn-fill: var(--color-bg);
+  border: 2px solid transparent;
+  border-radius: 9999px;
+  background:
+    linear-gradient(var(--btn-fill), var(--btn-fill)) padding-box,
+    conic-gradient(
+      from var(--angle),
+      transparent 0deg 220deg,
+      var(--color-brand-1) 265deg,
+      var(--color-brand-2) 315deg,
+      var(--color-brand-3) 360deg
+    ) border-box,
+    linear-gradient(rgb(255 255 255 / 0.15), rgb(255 255 255 / 0.15)) border-box;
+  animation: spin-angle 3.5s linear infinite;
+}
+.btn-spin:hover {
+  --btn-fill: var(--color-surface);
+}
+
+@keyframes spin-angle {
+  to { --angle: 360deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-spin {
+    animation: none;
+    background:
+      linear-gradient(var(--btn-fill), var(--btn-fill)) padding-box,
+      linear-gradient(90deg, var(--color-brand-1), var(--color-brand-2), var(--color-brand-3)) border-box;
+  }
+}

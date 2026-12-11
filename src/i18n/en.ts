@@ -14,19 +14,19 @@ export default {
   },
   hero: {
     eyebrow: "Hi, I'm Johnny",
-    titleStart: "Systems Engineer building ",
-    titleHighlight: "full-stack applications and data pipelines.",
+    titleStart: "I build ",
+    titleHighlight: "web applications and data pipelines",
     subtitle:
-      "I design reliable .NET and Spring Boot systems, and turn raw data into insights, from business apps in production to analytics pipelines in the cloud.",
+      "I've shipped a .NET business management system to production, and I'm continuing to grow in full-stack development and data engineering.",
     ctaProjects: "View projects",
     ctaCv: "Download CV",
     cvHref: "/cv/Johnny-CV-en.pdf",
   },
   about: {
     eyebrow: "01 · About",
-    title: "Building systems that move and shape data",
-    p1: "I'm a Systems Engineer from Cartago, Costa Rica, and I graduated in October 2026 from Universidad Fidélitas. My foundation is backend development with C# and .NET: I spent the past year building a full-stack business management system for Remodelaciones Segura, working alongside three other developers in a Scrum team.",
-    p2: "Today I'm expanding into data engineering (Python, Snowflake, dbt, Airflow and PySpark) because I enjoy designing the systems behind the data, from ETL pipelines to analytics in the cloud.",
+    title: "Developer with a passion for data",
+    p1: "I'm a Systems Engineer from Cartago, Costa Rica. At Remodelaciones Segura, I worked alongside three other developers to build a management system that replaced paper-based processes. I was responsible for the projects, employees, and user access modules, as well as the Firebase integration and the Azure deployment.",
+    p2: "I'm now expanding my skill set into data engineering with Python, PySpark, Snowflake, dbt, and Airflow.",
     stats: [
       { value: "~1", label: "year of professional experience" },
       { value: "5", label: "certifications" },
@@ -68,12 +68,12 @@ export default {
       {
         slug: "management-system",
         title: "Business Management System",
-        role: "Remodelaciones Segura · Full-stack · Team of 4",
-        problem: "A remodeling company ran its entire operation on paper.",
+        role: "Remodelaciones Segura · Full-stack · Team of 4 developers",
+        problem: "A remodeling company kept its records on paper and shared project photos over WhatsApp.",
         solution:
-          "A full-stack web system with 8 modules (clients, quotes, accounting, inventory, projects, employees and more) on top of a 21-table database. I built the projects and employees modules, user login and registration, password recovery, the Firebase/Google Cloud Storage integration for project photos, and the deployment to Azure App Service.",
+          "A full-stack web system with 8 modules (clients, quotes, accounting, inventory, projects, employees, administration and dashboard) on a 21-table database, built by a 4-developer Scrum team. I owned the projects module (with 4 lifecycle states) and the employees module, login, registration and password recovery, the Firebase/Google Cloud Storage integration for project photos, and the deployment on Azure App Service.",
         result:
-          "The company's team of 4 moved off paper to a system with role-based access control and downloadable reports.",
+          "The company moved off paper: 4 people now track their projects in a single system, with role-based access and evidence photos stored in the cloud instead of WhatsApp. Along the way I fixed a permissions flaw that let non-admin users see a module's change history.",
       },
       {
         slug: "crime-dashboard",
@@ -112,8 +112,8 @@ export default {
   },
   contact: {
     eyebrow: "04 · Contact",
-    title: "Let's build something together",
-    text: "I'm open to junior backend, full-stack and data roles. If you have an opportunity, or just want to talk about a project, my inbox is open.",
+    title: "¿Shall we work together?",
+    text: "I'm ready to join a team where I can contribute in backend, full-stack, or data, and keep learning. Let's talk?",
     availability: "Open to opportunities",
     based: "Based in Cartago, Costa Rica",
     copy: "Copy email",

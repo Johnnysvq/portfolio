@@ -12,11 +12,11 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     id: 'frontend',
-    items: ['Astro', 'TypeScript', 'Tailwind CSS', 'HTML', 'CSS', 'JavaScript', 'FlutterFlow'],
+    items: ['React', 'Astro', 'TypeScript', 'Tailwind CSS', 'HTML', 'CSS', 'JavaScript', 'FlutterFlow'],
   },
   {
     id: 'data',
-    items: ['Python', 'PySpark', 'SQL', 'Snowflake', 'dbt', 'Apache Airflow', 'Power BI', 'DAX', 'KNIME'],
+    items: ['Python', 'PySpark', 'SQL', 'Snowflake', 'dbt', 'Apache Airflow', 'Power BI', 'DAX', 'Power Query', 'KNIME'],
   },
   {
     id: 'databases',

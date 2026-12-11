@@ -1,7 +1,7 @@
 ---
 import { useTranslations, type Lang } from "../i18n/utils";
 import { skillGroups } from "../data/skills";
-import type { SkillGroupId } from '../data/skills';
+import type { SkillGroupId } from "../data/skills";
 
 interface Props {
   lang: Lang;
@@ -10,11 +10,23 @@ const { lang } = Astro.props;
 const t = useTranslations(lang).skills;
 
 const accents: Record<SkillGroupId, string> = {
-  backend: 'bg-brand-1',
-  frontend: 'bg-brand-2',
-  data: 'bg-brand-3',
-  databases: 'bg-brand-1',
-  cloud: 'bg-gradient-brand',
+  backend: "bg-brand-1",
+  frontend: "bg-brand-2",
+  data: "bg-brand-3",
+  databases: "bg-brand-1",
+  cloud: "bg-gradient-brand",
+};
+
+const chips: Record<SkillGroupId, string> = {
+  backend:
+    "border-brand-1/40 bg-brand-1/10 hover:border-brand-1 hover:bg-brand-1/20",
+  frontend:
+    "border-brand-2/40 bg-brand-2/10 hover:border-brand-2 hover:bg-brand-2/20",
+  data: "border-brand-3/40 bg-brand-3/10 hover:border-brand-3 hover:bg-brand-3/20",
+  databases:
+    "border-brand-1/40 bg-brand-1/10 hover:border-brand-1 hover:bg-brand-1/20",
+  cloud:
+    "border-brand-2/40 bg-brand-2/10 hover:border-brand-2 hover:bg-brand-2/20",
 };
 ---
 
@@ -44,7 +56,9 @@ const accents: Record<SkillGroupId, string> = {
 
           <ul class="mt-5 flex flex-wrap gap-2">
             {group.items.map((item) => (
-              <li class="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 font-mono text-xs text-muted transition-colors hover:border-brand-3 hover:text-text">
+              <li
+                class={`rounded-lg border px-3 py-1.5 font-mono text-[13px] text-text transition-colors ${chips[group.id]}`}
+              >
                 {item}
               </li>
             ))}

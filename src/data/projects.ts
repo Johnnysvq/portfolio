@@ -12,7 +12,7 @@ export const projectsMeta: ProjectMeta[] = [
     {
       slug: 'management-system',
       status: 'private',
-      stack: ['C#', '.NET', 'Entity Framework Core', 'Azure App Service', 'Firebase / GCS'],
+      stack: ['C#', 'ASP.NET Core', 'Entity Framework Core 9', 'SQL Server', 'Azure App Service', 'Firebase / GCS'],
     },
     {
       slug: 'crime-dashboard',
