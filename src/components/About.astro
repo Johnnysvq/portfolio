@@ -1,5 +1,6 @@
 ---
 import { useTranslations, type Lang } from "../i18n/utils";
+import { certifications } from "../data/certifications";
 
 interface Props {
   lang: Lang;
@@ -47,13 +48,31 @@ const t = useTranslations(lang).about;
       {t.certsTitle}
     </h3>
     <ul class="mt-5 flex flex-wrap gap-3">
-      {t.certs.map((c, i) => (
-        <li
-          class="reveal rounded-full border border-white/10 bg-surface/60 px-4 py-2 text-sm backdrop-blur-sm transition-colors hover:border-brand-3"
-          style={`--delay: ${i * 90}ms`}
-        >
-          <span class="font-medium">{c.name}</span>
-          <span class="ml-2 font-mono text-xs text-muted">{c.issuer}</span>
+      {certifications.map((c, i) => (
+        <li class="reveal" style={`--delay: ${i * 90}ms`}>
+          {c.url ? (
+            <a
+              href={c.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group inline-flex items-center gap-2 rounded-full border border-white/20 bg-surface/60 px-4 py-2 text-sm backdrop-blur-sm transition-colors hover:border-brand-3 hover:bg-white/5"
+            >
+              <span class="font-medium">{c.name}</span>
+              <span class="font-mono text-xs text-muted">{c.issuer}</span>
+              <span
+                aria-hidden="true"
+                class="text-brand-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              >
+                ↗
+              </span>
+              <span class="sr-only">{t.credential}</span>
+            </a>
+          ) : (
+            <span class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-surface/60 px-4 py-2 text-sm backdrop-blur-sm">
+              <span class="font-medium">{c.name}</span>
+              <span class="font-mono text-xs text-muted">{c.issuer}</span>
+            </span>
+          )}
         </li>
       ))}
     </ul>

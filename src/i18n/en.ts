@@ -33,22 +33,7 @@ export default {
       { value: "2026", label: "B.Sc. in Computer Systems Engineering" },
     ],
     certsTitle: "Certifications",
-    certs: [
-      {
-        name: "Google Cloud Computing Foundations Certificate",
-        issuer: "Google",
-      },
-      {
-        name: "CCNA: Switching, Routing, and Wireless Essentials",
-        issuer: "Cisco Networking Academy",
-      },
-      { name: "Microsoft Certified: Azure Fundamentals", issuer: "Microsoft" },
-      { name: "Scrum Fundamentals Certified", issuer: "SCRUMstudy" },
-      {
-        name: "CCNA: Introduction to Networks",
-        issuer: "Cisco Networking Academy",
-      },
-    ],
+    credential: 'View credential (opens in a new tab)',
   },
   projects: {
     eyebrow: "02 · Projects",
